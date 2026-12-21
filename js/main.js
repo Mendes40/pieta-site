@@ -224,6 +224,67 @@
     window.open(waLink(msg), '_blank', 'noopener');
   });
 
+  // ---------- Mapa e "Como chegar" ----------
+  // O mapa do Google só carrega quando a pessoa pede (nada vai ao Google antes disso).
+  // A localização é pedida só no clique em "Como chegar", vai apenas para o mapa do Google
+  // e não é guardada nem enviada para a medição.
+  const mapa = document.getElementById('mapa');
+  if (mapa) {
+    const DESTINO = 'R. James Loynds, 263 - Maria Amalia, Curvelo - MG';
+    const barra = document.getElementById('mapaBarra');
+    const status = document.getElementById('mapaStatus');
+    const abrir = document.getElementById('mapaAbrir');
+    const enc = encodeURIComponent;
+    const linkRota = origem => 'https://www.google.com/maps/dir/?api=1' +
+      (origem ? '&origin=' + origem : '') + '&destination=' + enc(DESTINO);
+
+    function mostrar(src, rota, texto) {
+      let frame = mapa.querySelector('iframe');
+      if (!frame) {
+        frame = document.createElement('iframe');
+        frame.title = 'Mapa do ateliê Pietà';
+        frame.referrerPolicy = 'no-referrer-when-downgrade';
+        mapa.replaceChildren(frame);
+      }
+      frame.src = src;
+      mapa.classList.toggle('rota', rota);
+      status.textContent = texto || '';
+      barra.hidden = false;
+    }
+    const mapaLocal = () => 'https://maps.google.com/maps?q=' + enc(DESTINO) + '&z=16&output=embed';
+
+    mapa.addEventListener('click', e => {
+      const b = e.target.closest('[data-mapa]');
+      if (!b) return;
+      if (b.dataset.mapa === 'ver') {
+        medir('mapa_aberto', {});
+        mostrar(mapaLocal(), false, '');
+        return;
+      }
+      // "Como chegar"
+      if (!('geolocation' in navigator)) {
+        medir('como_chegar', { resultado: 'sem_suporte' });
+        mostrar(mapaLocal(), false, 'Seu navegador não informa a localização. Use o Google Maps para traçar a rota.');
+        return;
+      }
+      b.disabled = true;
+      b.textContent = 'Localizando…';
+      navigator.geolocation.getCurrentPosition(pos => {
+        const origem = pos.coords.latitude.toFixed(5) + ',' + pos.coords.longitude.toFixed(5);
+        medir('como_chegar', { resultado: 'rota' });
+        abrir.href = linkRota(origem);
+        abrir.textContent = 'Seguir no Google Maps ↗';
+        mostrar('https://maps.google.com/maps?saddr=' + origem + '&daddr=' + enc(DESTINO) + '&output=embed', true,
+          'Rota da sua localização até o ateliê.');
+      }, err => {
+        medir('como_chegar', { resultado: err.code === 1 ? 'negado' : 'erro' });
+        mostrar(mapaLocal(), false, err.code === 1
+          ? 'Sem a sua localização, toque em “Abrir no Google Maps” para traçar a rota.'
+          : 'Não conseguimos achar a sua localização agora. Use o Google Maps para traçar a rota.');
+      }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 300000 });
+    });
+  }
+
   // ---------- Cursor (só com mouse) ----------
   const cursor = document.querySelector('.cursor');
   if (window.matchMedia('(pointer: fine)').matches && !reduce) {
