@@ -11,7 +11,7 @@ O README.md explica a estrutura, onde alterar cada coisa e os eventos de mediç�
 - Site estático: HTML, CSS e JS puros, sem build. Arquivos principais: `index.html`, `css/style.css`, `js/main.js`, `js/cena.js` (abertura com a máquina de costura, GSAP), `js/dress.js` (desenho dos vestidos em SVG) e `js/analytics.js` (Analytics, Clarity e aviso de cookies).
 - Rodar localmente: `python -m http.server 5188` na pasta do projeto, e abrir http://localhost:5188.
 - Publicação: GitHub Pages do repositório público `Mendes40/pieta-site` (branch `main`, raiz). Um `git push` na `main` publica em 1 ou 2 minutos. **Push na main é deploy em produção.**
-- Endereço: https://pietastyle.com.br. O arquivo `CNAME` na raiz liga o domínio: não apague.
+- Endereço: https://pietastyle.com.br. O arquivo `CNAME` na raiz liga o domínio: não apague. HTTPS obrigatório, e domínio verificado no GitHub desde 22/12/2026 (não apague o registro TXT `_github-pages-challenge-Mendes40` no Registro.br).
 
 ## Regras ao alterar
 
@@ -31,7 +31,6 @@ O README.md explica a estrutura, onde alterar cada coisa e os eventos de mediç�
 
 ## Pendências (dezembro de 2026)
 
-- Domínio ligado ao GitHub Pages com HTTPS obrigatório desde 21/12/2026 (www e o endereço provisório redirecionam para https://pietastyle.com.br). Falta verificar o domínio no GitHub (configurações da conta > Pages > Verified domains, com um registro TXT no Registro.br).
 - No Analytics, marcar como eventos-chave `whatsapp_click`, `croqui_enviado` e `formulario_enviado`.
 - Cadastrar o site no Google Search Console e enviar o `sitemap.xml`.
 - Galeria com fotos reais dos vestidos (pasta `fotos/`), com autorização das clientes que aparecem.
