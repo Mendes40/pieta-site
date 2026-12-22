@@ -30,7 +30,7 @@ Ao publicar uma mudança em CSS ou JS, aumente o `?v=` nos links de `index.html`
 - Endereço: R. James Loynds, 263, Maria Amália, Curvelo, MG, 35796-009
 - WhatsApp: (38) 9989-9270 (informado pela cliente)
 - Instagram: @pieta_style
-- Produto: vestidos sob medida a partir de R$ 549
+- Produto: vestidos sob medida a partir de R$ 300
 
 ## Medição de visitas (Google Analytics 4 + Microsoft Clarity)
 

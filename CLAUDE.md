@@ -26,7 +26,7 @@ O README.md explica a estrutura, onde alterar cada coisa e os eventos de mediç�
 
 - WhatsApp: (38) 9989-9270, ou `553899899270` nos links (constante `WHATSAPP` em `js/main.js`).
 - Endereço: R. James Loynds, 263, Maria Amália, Curvelo, MG, 35796-009.
-- Instagram: @pieta_style. Preço: vestidos sob medida a partir de R$ 549.
+- Instagram: @pieta_style. Preço: vestidos sob medida a partir de R$ 300.
 - Google Analytics 4: `G-8J3DHF5T1Z`. Microsoft Clarity: `zwkpe117k7`.
 
 ## Pendências (dezembro de 2026)
