@@ -84,6 +84,7 @@ As duas contas ficam na conta Google do responsável pelo site (Analytics: analy
 - Registrado no Registro.br (vence em 21/12/2027), usando os servidores DNS do próprio Registro.br, em modo avançado.
 - Zona DNS: quatro registros `A` no nome raiz (185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153) e `CNAME www` → `mendes40.github.io`.
 - No GitHub (Settings > Pages), o domínio personalizado é `pietastyle.com.br`, com "Enforce HTTPS" ligado. Isso cria o arquivo `CNAME` na raiz do repositório: não apague.
+- O arquivo `googlefcead9eee92f9b0f.html` na raiz prova ao Google Search Console que o site é nosso: não apague.
 
 ## Fontes, mapa e "Como chegar"
 
